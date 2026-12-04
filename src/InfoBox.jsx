@@ -22,7 +22,7 @@ export default function InfoBox({info}){
                 <CardMedia
                     sx={{ height: 140 }}
                     image={
-                        (info.humidity >= 70 && info.humidity < 99 || info.weather[0].main === "Rain")?
+                        (info.humidity >= 70 && info.humidity < 99 || info.weather_arr?.[0]?.main === "Rain")?
                         rain_url: info.temp>25 ? hot_url : info.temp>14 ? average_url : cold_url
                     }
                     title="green iguana"
@@ -31,14 +31,14 @@ export default function InfoBox({info}){
                     <Typography gutterBottom variant="h5" component="div">
                     {info.city}&nbsp; 
                     {
-                        (info.humidity >= 80 && info.humidity < 99 || info.weather[0].main === "Rain")?
+                        (info.humidity >= 80 && info.humidity < 99 || info.weather_arr?.[0]?.main === "Rain")?
                         <ThunderstormIcon/>: info.temp>25 ? <SunnyIcon/> : info.temp>14 ? <NatureIcon/> : <AcUnitIcon/>
                     }
                     </Typography>
                     <Typography variant="body2" sx={{ color: 'text.secondary' }} component={"span"}>
                     <p>Temperature: {info.temp}&deg;C</p>
-                    <p>Humidity: {info.humidity}</p>
-                    <p>Max temp: {info.minTemp}&deg;C</p>
+                    <p>Humidity: {info.humidity}%</p>
+                    <p>Max temp: {info.maxTemp}&deg;C</p>
                     <p>Min temp: {info.minTemp}&deg;C</p>
                     <p>The weather can be described as <i>{info.weather}</i> and feels like {info.feelsLike}&deg;C</p>
                     </Typography>

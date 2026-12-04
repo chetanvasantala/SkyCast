@@ -21,7 +21,7 @@ export default function WeatherApp(){
 
     return(
         <div className="WeatherApp">
-            <h2>Weather App</h2>
+            <h2>SkyCast - Real-Time Weather</h2>
             <SearchBox updateInfo = {updateInfo}/> 
             {weatherInfo.city && <InfoBox info={weatherInfo}/>}
               
