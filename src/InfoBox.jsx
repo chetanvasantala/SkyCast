@@ -22,7 +22,7 @@ export default function InfoBox({info}){
                 <CardMedia
                     sx={{ height: 140 }}
                     image={
-                        (info.humidity >= 70 && info.humidity < 99 || info.weather_arr?.[0]?.main === "Rain")?
+                        (info.humidity >= 90 && info.humidity < 99 || info.weather_arr?.[0]?.main === "Rain")?
                         rain_url: info.temp>25 ? hot_url : info.temp>14 ? average_url : cold_url
                     }
                     title="green iguana"
@@ -31,7 +31,7 @@ export default function InfoBox({info}){
                     <Typography gutterBottom variant="h5" component="div">
                     {info.city}&nbsp; 
                     {
-                        (info.humidity >= 80 && info.humidity < 99 || info.weather_arr?.[0]?.main === "Rain")?
+                        (info.humidity >= 90 && info.humidity < 99 || info.weather_arr?.[0]?.main === "Rain")?
                         <ThunderstormIcon/>: info.temp>25 ? <SunnyIcon/> : info.temp>14 ? <NatureIcon/> : <AcUnitIcon/>
                     }
                     </Typography>
